@@ -20,14 +20,14 @@ public class AppDbContext : DbContext
 
         System.Diagnostics.Debug.WriteLine("Caminho do DB: " + DbPath); // <- adicione isso
 
-#if DEBUG
-        //APAGAR o banco na inicialização (somente no modo DEBUG)
-        if (File.Exists(DbPath))
-        {
-            File.Delete(DbPath);
-            System.Diagnostics.Debug.WriteLine("Banco deletado para recriação.");
-        }
-#endif
+        //#if DEBUG
+        ////APAGAR o banco na inicialização (somente no modo DEBUG)
+        //if (File.Exists(DbPath))
+        //{
+        //    File.Delete(DbPath);
+        //    System.Diagnostics.Debug.WriteLine("Banco deletado para recriação.");
+        //}
+        //#endif
 
         Database.EnsureCreated();
     }
